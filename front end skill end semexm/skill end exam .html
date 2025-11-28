@@ -1,0 +1,35 @@
+<div id="student-list"></div>
+<button id="prevBtn">Previous</button>
+<button id="nextBtn">Next</button>
+
+<script>
+  const students = Array.from({ length: 50 }, (_, i) => Student ${i + 1});
+
+  let currentPage = 1;
+  const perPage = 10;
+
+  function renderPage() {
+    const start = (currentPage - 1) * perPage;
+    const end = start + perPage;
+
+    const list = students.slice(start, end);
+
+    document.getElementById("student-list").innerHTML =
+      list.map(s => <p>${s}</p>).join("");
+
+    document.getElementById("prevBtn").disabled = currentPage === 1;
+    document.getElementById("nextBtn").disabled = end >= students.length;
+  }
+
+  document.getElementById("prevBtn").onclick = () => {
+    currentPage--;
+    renderPage();
+  };
+
+  document.getElementById("nextBtn").onclick = () => {
+    currentPage++;
+    renderPage();
+  };
+
+  renderPage();
+</script>
